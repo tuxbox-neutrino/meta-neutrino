@@ -136,6 +136,7 @@ EXTRA_OECONF = " \
 	\
 	--enable-pip \
 	--enable-lcd4linux \
+	--enable-mcp \
 "
 
 EXTRA_OECONF:remove:qemux86 = " --enable-pip"
