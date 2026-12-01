@@ -6,13 +6,44 @@
 # Older Neutrino builds instead encode it in the exit status (1=poweroff,
 # 2=reboot, 3=restart); we fall back to that when no action file is present, so
 # any mix of old/new binary and old/new start script keeps working.
+#
+# Any other exit status without a valid action is a crash or an unexpected
+# exit (the shell reports a signal as 128 + its number). The script then exits
+# with that status (254 as 253), so systemd starts Neutrino again
+# (Restart=on-failure in neutrino.service). Each such end is recorded in
+# CRASH_LOG as seconds since boot, across restarts. When more than CRASH_LIMIT
+# of them fall within the last CRASH_WINDOW seconds, or CRASH_LOG cannot be
+# written, the script exits with 254, which neutrino.service does not restart
+# (RestartPreventExitStatus=), and the unit stays failed.
 
 ACTION_FILE="${NEUTRINO_EXIT_ACTION_FILE:-/tmp/neutrino.exit-action}"
+CRASH_LOG="${NEUTRINO_CRASH_LOG:-/run/neutrino.crashes}"
+CRASH_LIMIT=5
+CRASH_WINDOW=600
 
 notify() {
 	if [ -w /dev/dbox/oled0 ]; then
 		echo "$1" > /dev/dbox/oled0
 	fi
+}
+
+crashed() {
+	now=$(cut -d. -f1 /proc/uptime)
+	recent=$( { [ -r "$CRASH_LOG" ] && cat "$CRASH_LOG"; echo "$now"; } |
+		awk -v now="$now" -v win="$CRASH_WINDOW" 'now - $1 >= 0 && now - $1 < win')
+	count=$(printf '%s\n' "$recent" | wc -l)
+	if ! printf '%s\n' "$recent" > "$CRASH_LOG"; then
+		echo "[neutrino.sh] cannot record the crash in $CRASH_LOG (exit status $RET), not starting neutrino again" >&2
+		exit 254
+	fi
+	if [ "$count" -gt "$CRASH_LIMIT" ]; then
+		echo "[neutrino.sh] neutrino ended abnormally $count times within $CRASH_WINDOW s (exit status $RET), not starting it again" >&2
+		exit 254
+	fi
+	echo "[neutrino.sh] neutrino ended without an exit action, exit status $RET" >&2
+	# 254 is the stop status above; hand Neutrino's own 254 on as a restartable failure
+	[ "$RET" -eq 254 ] && exit 253
+	exit "$RET"
 }
 
 # Drop a stale action file from an earlier run before starting.
@@ -25,14 +56,25 @@ ACTION=""
 if [ -r "$ACTION_FILE" ]; then
 	read -r ACTION < "$ACTION_FILE"
 	rm -f "$ACTION_FILE"
+	case "$ACTION" in
+		""|poweroff|reboot|restart|none) ;;
+		*)
+			echo "[neutrino.sh] unknown exit action '$ACTION', ignoring" >&2
+			# an unusable token neither triggers an action nor hides a crash
+			case "$RET" in
+				0|1|2|3) ACTION=none ;;
+				*) ACTION="" ;;
+			esac ;;
+	esac
 fi
 
 if [ -z "$ACTION" ]; then
 	case "$RET" in
+		0) ACTION=none ;;
 		1) ACTION=poweroff ;;
 		2) ACTION=reboot ;;
 		3) ACTION=restart ;;
-		*) ACTION=none ;;
+		*) crashed ;;
 	esac
 fi
 
@@ -41,5 +83,4 @@ case "$ACTION" in
 	reboot)   notify "...Reboot";   systemctl reboot ;;
 	restart)  notify "...Restart";  systemctl restart neutrino ;;
 	none)     : ;;
-	*) echo "[neutrino.sh] unknown exit action '$ACTION', ignoring" >&2 ;;
 esac

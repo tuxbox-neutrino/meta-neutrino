@@ -9,6 +9,12 @@ Type=simple
 ExecStart=/usr/bin/neutrino.sh
 ExecStartPost=-/etc/etckeeper/create_etc.sh
 TimeoutSec=5
+# neutrino.sh exits with a failure status after a crash; start Neutrino
+# again. When more than five crashes fall within ten minutes it exits with
+# 254, which is not restarted.
+Restart=on-failure
+RestartSec=2
+RestartPreventExitStatus=254
 
 [Install]
 WantedBy=multi-user.target
