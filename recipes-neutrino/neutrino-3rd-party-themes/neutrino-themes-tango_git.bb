@@ -6,9 +6,13 @@ HOMEPAGE = "https://github.com/TangoCash/neutrino-tangos"
 MAINTAINER = "Tango"
 SUMMARY = "${DESCRIPTION} by ${MAINTAINER}"
 
-SRC_URI = "git://github.com/TangoCash/neutrino-tangos.git;branch=master;protocol=https;subpath=${SUBPATH}"
+# The whole repository is checked out: the reference date of the package is
+# read from the HEAD of the source tree, and only a full checkout has the
+# built revision there. A sub-path clone keeps the default branch as HEAD.
+SRC_URI = "git://github.com/TangoCash/neutrino-tangos.git;branch=master;protocol=https"
+S = "${WORKDIR}/git"
 
-PR:append = ".1"
+PR:append = ".2"
 
 SRCREV = "${AUTOREV}"
 PV = "git-${SRCREV}"
