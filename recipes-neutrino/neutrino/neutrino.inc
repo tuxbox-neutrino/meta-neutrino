@@ -76,6 +76,14 @@ RCONFLICTS:${PN} += "neutrino-webif"
 # so this stays a recommendation, not a hard dependency.
 RRECOMMENDS:${PN} += "ntpdate"
 
+# Python scripting: the binding of the script API, pyclient and the Python
+# client scripts Neutrino ships. The interpreter starts with the first Python
+# script, not with Neutrino. libpython comes in as a shared-library
+# dependency; python3-core brings the standard library the interpreter needs
+# to start at all.
+PACKAGECONFIG ??= "python"
+PACKAGECONFIG[python] = "--enable-python,--disable-python,python3,python3-core"
+
 S = "${WORKDIR}/git"
 
 # Use modern override syntax so systemd.bbclass can reliably generate
@@ -194,6 +202,10 @@ do_install:append() {
 	install -d ${D}${sysconfdir}/neutrino/plugins/webradio ${D}${sysconfdir}/neutrino/plugins/webtv
 	# luaclient looks here first for a script called by its name alone
 	install -d ${D}${N_LUACLIENTSCRIPT_DIR_VAR}
+	if ${@bb.utils.contains('PACKAGECONFIG', 'python', 'true', 'false', d)}; then
+		# pyclient looks here first for a script called by its name alone
+		install -d ${D}${N_PYCLIENTSCRIPT_DIR_VAR}
+	fi
 
 	# We don't install the update.urls file with the neutrino target.
 	# The content is inserted during the creation of the image (See: neutrino-image-base.inc).

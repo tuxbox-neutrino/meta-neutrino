@@ -46,4 +46,6 @@ NEUTRINO_OECONF_DIRS_COMMON = " \
 NEUTRINO_OECONF_DIRS_NEUTRINO = " \
     --with-luaclientscriptdir=${N_LUACLIENTSCRIPT_DIR} \
     --with-luaclientscriptdir_var=${N_LUACLIENTSCRIPT_DIR_VAR} \
+    --with-pyclientscriptdir=${N_PYCLIENTSCRIPT_DIR} \
+    --with-pyclientscriptdir_var=${N_PYCLIENTSCRIPT_DIR_VAR} \
 "
