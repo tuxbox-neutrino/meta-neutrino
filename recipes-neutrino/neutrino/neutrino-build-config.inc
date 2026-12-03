@@ -1,4 +1,5 @@
-# Common configure flags shared between Neutrino and neutrino-plugins.
+# Configure flags shared between Neutrino and neutrino-plugins, and the
+# folders only Neutrino is configured with.
 # Keep this aligned with neutrino-common-vars.inc path variables.
 
 NEUTRINO_OECONF_BASE = " \
@@ -18,8 +19,6 @@ NEUTRINO_OECONF_DIRS_COMMON = " \
     --with-webtvdir_var=${N_WEBTV_DIR_VAR} \
     --with-webradiodir=${N_WEBRADIO_DIR} \
     --with-webradiodir_var=${N_WEBRADIO_DIR_VAR} \
-    --with-luaplugindir=${N_LUAPLUGIN_DIR} \
-    --with-luaplugindir_var=${N_LUAPLUGIN_DIR_VAR} \
     --with-gamesdir=${N_GAMES_DIR}  \
     --with-iconsdir=${N_ICONS_DIR}  \
     --with-iconsdir_var=${N_ICONS_DIR_VAR}  \
@@ -40,4 +39,11 @@ NEUTRINO_OECONF_DIRS_COMMON = " \
     --with-public_httpddir=${N_PUBLIC_HTTPDDIR} \
     --with-hosted_httpddir=${N_HOSTED_HTTPDDIR} \
     --with-flagdir=${N_FLAGDIR} \
+"
+
+# Folders of Neutrino alone. The plugins' configure does not know these
+# options and warns about each one, so they stay out of the shared list.
+NEUTRINO_OECONF_DIRS_NEUTRINO = " \
+    --with-luaclientscriptdir=${N_LUACLIENTSCRIPT_DIR} \
+    --with-luaclientscriptdir_var=${N_LUACLIENTSCRIPT_DIR_VAR} \
 "

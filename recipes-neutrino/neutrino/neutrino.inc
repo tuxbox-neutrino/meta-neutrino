@@ -125,6 +125,7 @@ EXTRA_OECONF = " \
 	\
 	${NEUTRINO_OECONF_DIRS_COMMON} \
 	--with-datadir=${N_DATADIR} \
+	${NEUTRINO_OECONF_DIRS_NEUTRINO} \
 	\
 	--with-tmdb-api-key="${TMDB_DEV_KEY}" \
 	--with-omdb-api-key="${OMDB_API_KEY}" \
@@ -191,6 +192,8 @@ do_install:prepend () {
 do_install:append() {
 	install -d ${D}${sysconfdir}/neutrino/bin ${D}${sysconfdir}/neutrino/plugins/luaplugins
 	install -d ${D}${sysconfdir}/neutrino/plugins/webradio ${D}${sysconfdir}/neutrino/plugins/webtv
+	# luaclient looks here first for a script called by its name alone
+	install -d ${D}${N_LUACLIENTSCRIPT_DIR_VAR}
 
 	# We don't install the update.urls file with the neutrino target.
 	# The content is inserted during the creation of the image (See: neutrino-image-base.inc).
