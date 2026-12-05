@@ -13,3 +13,9 @@ do_install () {
 	install -d ${D}${N_PLUGIN_DIR}
 	oe_runmake install DESTDIR=${D}
 }
+
+# Files the user edits; an upgrade must not replace them.
+CONFFILES:${PN} += " \
+	${N_CONFIG_DIR}/tuxmail/tuxmail.conf \
+	${N_CONFIG_DIR}/tuxmail/tuxmail.onreadmail \
+"
