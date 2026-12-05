@@ -1,6 +1,9 @@
-include neutrino-plugins-ni-env.inc
+include neutrino-plugins-tuxbox-env.inc
+include neutrino-plugins-shared-include.inc
 
 DESCRIPTION = "Graphical e-mail client."
+
+PR = "r3"
 
 DEPENDS += "neutrino-fonts-extra"
 
