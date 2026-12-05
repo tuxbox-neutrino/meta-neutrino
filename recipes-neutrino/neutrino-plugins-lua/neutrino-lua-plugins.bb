@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup neutrino-boxmap
 
-PR = "r2"
+PR = "r3"
 PACKAGES = "${PN}"
 
 # favorites-to-bin writes a .bin update package, the format of the Coolstream
@@ -37,4 +37,11 @@ RDEPENDS:${PN} = " \
         webtv \
         xupnpd-content \
         zdfhbbtv \
+"
+
+# Built for the feed, installed on request only: the images are
+# assembled without recommended packages.
+RRECOMMENDS:${PN} = " \
+        clevertanken \
+        freeze \
 "
