@@ -6,15 +6,19 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=801f80980d171dd6
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-inherit packagegroup
+inherit packagegroup neutrino-boxmap
 
-PR = "r1"
+PR = "r2"
 PACKAGES = "${PN}"
+
+# favorites-to-bin writes a .bin update package, the format of the Coolstream
+# images.
+FAVORITES_TO_BIN = "${@'favorites-to-bin' if d.getVar('NEUTRINO_BOXTYPE') == 'coolstream' else ''}"
 
 RDEPENDS:${PN} = " \
         ard-mediathek \
         browser \
-        favorites-to-bin \
+        ${FAVORITES_TO_BIN} \
         heizoelpreise \
         local-tv \
         logoupdater \
