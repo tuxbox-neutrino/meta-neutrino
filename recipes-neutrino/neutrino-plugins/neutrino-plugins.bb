@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup
 
-PR = "r6"
+PR = "r7"
 PACKAGES = "${PN}"
 
 RDEPENDS:${PN} = " \
@@ -27,6 +27,15 @@ RDEPENDS:${PN} = " \
     turnoff-power \
     tuxcal   \
     tuxmail \
+"
+
+# Built for the feed, installed on request only: the images are
+# assembled without recommended packages.
+RRECOMMENDS:${PN} = " \
+    logomask \
+    shellexec \
+    tuxcom \
+    tuxwetter \
 "
 
 # On these Gfutures and Maxytec machines, vendor DVB modules already install
