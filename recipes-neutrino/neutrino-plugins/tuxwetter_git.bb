@@ -1,12 +1,10 @@
-include neutrino-plugins-ni-env.inc
+include neutrino-plugins-tuxbox-env.inc
 
 DESCRIPTION = "Plugin for weather data and forecast known as Tuxwetter."
 
-DEPENDS += "neutrino-fonts-extra"
+PR = "r3"
 
-SRC_URI += " \
-	file://0002-format-security.patch \
-"
+DEPENDS += "neutrino-fonts-extra"
 
 # "bindir" will never installed
 do_install:prepend () {
