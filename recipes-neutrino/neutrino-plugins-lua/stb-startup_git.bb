@@ -6,7 +6,7 @@ LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=a5f8f5771e40cfa0fef989e421db6c7e"
 
 PE = "2"
-PR = "r9"
+PR = "r10"
 
 inherit gitpkgv
 PKGV = "${GITPKGV}"
@@ -44,3 +44,6 @@ FILES:${PN} += " \
 	${N_PLUGIN_DIR} \
 	${N_CONFIG_DIR}/stb-startup.conf \
 "
+
+# File the user edits; an upgrade must not replace it.
+CONFFILES:${PN} += "${N_CONFIG_DIR}/stb-startup.conf"

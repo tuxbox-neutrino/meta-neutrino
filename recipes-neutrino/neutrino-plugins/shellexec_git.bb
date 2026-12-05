@@ -4,7 +4,7 @@ DESCRIPTION = "Terminal controlled menu manager known as Flexmenu."
 
 DEPENDS += "neutrino-fonts-extra"
 
-PR = "r3"
+PR = "r4"
 
 ## Hack: make install is doing strange things, try to fix it here
 do_install () {
@@ -16,4 +16,10 @@ do_install () {
 FILES:${PN} += " \
 	/share \
 	/var \
+"
+
+# Files the user edits; an upgrade must not replace them.
+CONFFILES:${PN} += " \
+	${N_CONFIG_DIR}/shellexec.conf \
+	${N_DATADIR_VAR}/flex/flex_usr.conf \
 "
