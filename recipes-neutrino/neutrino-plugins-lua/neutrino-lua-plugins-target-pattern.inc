@@ -3,7 +3,7 @@ include neutrino-lua-plugins.inc
 # PN = often not the same as the target name, so it is defined in sub-recipes
 SRC_NAME = "${PN}"
 
-RDEPENDS_${PN} += "neutrino-lua-plugins-shared-files"
+RDEPENDS:${PN} += "neutrino-lua-plugins-shared-files"
 
 DEPENDS += "makeit-native"
 
