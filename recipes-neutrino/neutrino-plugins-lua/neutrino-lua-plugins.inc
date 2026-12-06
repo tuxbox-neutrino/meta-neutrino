@@ -17,9 +17,10 @@ SUMMARY = "${PRE_DESCRIPTION} by ${MAINTAINER}"
 
 RDEPENDS:${PN} = "lua-feedparser lua-expat lua-json luaposix"
 
-# Revision of the settings in this file. Raise it when they change, so that
-# every recipe that includes the file gets a new package revision.
-PR:append = ".1"
+# Revision of the settings in this file and in the files it includes. Raise
+# it when they change, so that every recipe that includes the file gets a new
+# package revision.
+PR:append = ".2"
 
 do_install:prepend () {
 	install -d ${D}${N_LUAPLUGIN_DIR}

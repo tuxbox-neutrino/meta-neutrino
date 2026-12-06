@@ -1,4 +1,5 @@
 include neutrino-lua-plugins-target-pattern.inc
+LICENSE = "BSD-2-Clause-Views"
 
 SRC_NAME = "stb_local-flash"
 PR = "r4"

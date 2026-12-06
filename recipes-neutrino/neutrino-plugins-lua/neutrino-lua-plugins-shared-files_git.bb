@@ -1,5 +1,6 @@
 
 include neutrino-lua-plugins.inc
+LICENSE = "GPL-2.0-or-later"
 ## PN (package name = filename)
 #PN = "neutrino-lua-plugins-shared-files"
 SUMMARY = "Shared files and scripts for neutrino-lua-plugins"
