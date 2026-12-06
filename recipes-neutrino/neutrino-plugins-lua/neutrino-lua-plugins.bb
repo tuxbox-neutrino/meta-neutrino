@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup neutrino-boxmap
 
-PR = "r3"
+PR = "r4"
 PACKAGES = "${PN}"
 
 # favorites-to-bin writes a .bin update package, the format of the Coolstream
@@ -24,7 +24,6 @@ RDEPENDS:${PN} = " \
         logoupdater \
         mediathek \
         mtv \
-        myspass \
         netzkino \
         neutrino-lua-plugins-shared-files \
         neutrino-lua-plugins-plutotv \
