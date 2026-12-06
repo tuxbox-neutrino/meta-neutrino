@@ -5,13 +5,17 @@ HOMEPAGE = "https://github.com/tuxbox-neutrino/plugin-lua-settingsupdater"
 # Neutrino's package manager lists the packages of this section as plugins.
 SECTION = "neutrino-plugin"
 
-LICENSE = "BSD-2-Clause"
-LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=c3761248a53e62d13218979a68f618c0"
+# The plugin's file header carries the two-clause BSD text with the closing
+# sentence on views and conclusions. The checksum covers the common text
+# of that license, so that an edit of the repository's LICENSE file cannot
+# stop a build that follows the head of the branch.
+LICENSE = "BSD-2-Clause-Views"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/BSD-2-Clause-Views;md5=adacc2c4dd508d9986cfd9465317cd6a"
 
 # Versions come from the repository's tags; the epoch ranks them above
 # versions that are plain commit counts.
 PE = "1"
-PR = "r3"
+PR = "r4"
 
 inherit gitpkgv
 PKGV = "${GITPKGVTAG}"

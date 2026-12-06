@@ -5,12 +5,16 @@ HOMEPAGE = "https://github.com/tuxbox-neutrino/plugin-lua-logoupdater"
 # Neutrino's package manager lists the packages of this section as plugins.
 SECTION = "neutrino-plugin"
 
-LICENSE = "BSD-2-Clause"
-LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=a5f8f5771e40cfa0fef989e421db6c7e"
+# The plugin's file header carries the two-clause BSD text with the closing
+# sentence on views and conclusions. The checksum covers the common text
+# of that license, so that an edit of the repository's LICENSE file cannot
+# stop a build that follows the head of the branch.
+LICENSE = "BSD-2-Clause-Views"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/BSD-2-Clause-Views;md5=adacc2c4dd508d9986cfd9465317cd6a"
 
 # Recipe metadata update (install style migration from makeit to oe_runmake).
 PE = "1"
-PR = "r7"
+PR = "r8"
 
 inherit gitpkgv
 PKGV = "${GITPKGV}"
