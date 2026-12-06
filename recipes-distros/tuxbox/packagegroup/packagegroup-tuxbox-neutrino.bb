@@ -4,7 +4,7 @@
 
 DESCRIPTION = "Tuxbox-OS Neutrino GUI packages"
 LICENSE = "MIT"
-PR = "r7"
+PR = "r8"
 
 inherit packagegroup
 
@@ -18,8 +18,12 @@ RDEPENDS:${PN} = " \
     ${@bb.utils.contains('DISTRO_TYPE', 'development', 'neutrino-webui-ext-api-docs', '', d)} \
 "
 
-# Optional themes and generic script plugin bundles beyond the default runtime set
+# Optional themes and generic script plugin bundles beyond the default runtime set.
+# apitest is listed here to be built for the feed: tuxbox-image is assembled
+# without recommended packages and does not install it. An image that installs
+# recommended packages gets it.
 RRECOMMENDS:${PN} = " \
+    apitest \
     neutrino-lua-plugins \
     neutrino-themes \
     neutrino-logos \
