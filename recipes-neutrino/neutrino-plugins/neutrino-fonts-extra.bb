@@ -15,7 +15,6 @@ SUMMARY = "${DESCRIPTION}"
 
 inherit allarch
 PROVIDES = "virtual/neutrino-extra-fonts"
-RPROVIDES_${PN} = "virtual/neutrino-extra-fonts"
 # PROVIDES = "neutrino-extra-fonts"
 
 SRC_URI = " \
@@ -24,7 +23,7 @@ SRC_URI = " \
 
 SRC_URI[sha256sum] = "e83b036f6d4e281807b8110c5871bafb7a936d0f25f0d38fa41a00cf2b055261"
 
-PR = "r4"
+PR = "r5"
 
 do_configure[noexec] = "1"
 

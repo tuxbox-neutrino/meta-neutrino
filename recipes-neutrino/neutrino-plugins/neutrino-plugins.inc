@@ -22,7 +22,6 @@ SUMMARY = "${DESCRIPTION}"
 DEPENDS = "freetype ffmpeg zlib libxml2 virtual/libiconv openssl libpng curl giflib libjpeg-turbo"
 
 PROVIDES = "virtual/neutrino-plugin-${PLUGIN_NAME}"
-RPROVIDES_${PN} = "virtual/neutrino-plugin-${PLUGIN_NAME}"
 
 # PV = "${SRCPV}"
 PR = "r2"
@@ -45,8 +44,6 @@ SRC_URI = " \
 "
 
 S = "${WORKDIR}"
-
-ALLOW_EMPTY_neutrino-plugins = "1"
 
 inherit autotools pkgconfig gettext
 
