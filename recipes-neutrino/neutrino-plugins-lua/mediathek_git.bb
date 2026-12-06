@@ -2,10 +2,13 @@ SUMMARY = "Neutrino Lua Plugin: Mediathek"
 DESCRIPTION = "Standalone Mediathek plugin for Neutrino"
 HOMEPAGE = "https://github.com/tuxbox-neutrino/neutrino-mediathek"
 
+# Neutrino's package manager lists the packages of this section as plugins.
+SECTION = "neutrino-plugin"
+
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=e7f9ee1b2802417caeac2327f3f6817b"
 
-PR = "r2"
+PR = "r3"
 
 inherit gitpkgv
 PKGV = "${GITPKGVTAG}"

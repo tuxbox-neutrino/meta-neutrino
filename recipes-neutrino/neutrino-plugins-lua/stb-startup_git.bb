@@ -2,11 +2,14 @@ SUMMARY = "Neutrino Lua Plugin: STB-Startup"
 DESCRIPTION = "Standalone stb-startup plugin for multiboot startup switching."
 HOMEPAGE = "https://github.com/tuxbox-neutrino/plugin-lua-stb-startup"
 
+# Neutrino's package manager lists the packages of this section as plugins.
+SECTION = "neutrino-plugin"
+
 LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=a5f8f5771e40cfa0fef989e421db6c7e"
 
 PE = "2"
-PR = "r10"
+PR = "r11"
 
 inherit gitpkgv
 PKGV = "${GITPKGV}"

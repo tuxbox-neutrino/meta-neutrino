@@ -3,10 +3,13 @@ DESCRIPTION = "Start, autostart and port of the Webmin web administration, \
 reachable from the Neutrino network settings menu."
 HOMEPAGE = "https://github.com/tuxbox-neutrino/plugin-lua-webmin-setup"
 
+# Neutrino's package manager lists the packages of this section as plugins.
+SECTION = "neutrino-plugin"
+
 LICENSE = "BSD-2-Clause"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=67020d1d365d3fb5e3e589ac50900256"
 
-PR = "r0"
+PR = "r1"
 
 inherit gitpkgv
 PKGV = "${GITPKGVTAG}"
