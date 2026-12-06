@@ -2,7 +2,7 @@ include neutrino-lua-plugins-target-pattern.inc
 LICENSE = "BSD-2-Clause-Views"
 
 SRC_NAME = "stb_local-flash"
-PR = "r4"
+PR = "r5"
 
 # Local flash uses the same Neutrino backup.sh/tobackup.conf path as online
 # flash, so etckeeper stays an optional extra tool.

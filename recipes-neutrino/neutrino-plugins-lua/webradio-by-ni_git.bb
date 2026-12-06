@@ -16,7 +16,7 @@ SRC_URI = " \
 
 SRCREV = "${AUTOREV}"
 PKGV = "${MIGIT_PKGV}"
-PR = "r4"
+PR = "r5"
 
 do_compile[noexec] = "1"
 

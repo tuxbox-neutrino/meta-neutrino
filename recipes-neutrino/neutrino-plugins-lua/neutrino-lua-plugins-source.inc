@@ -27,6 +27,6 @@ MIGIT_REPO_NAME = "${SRC_NAME}"
 
 SRCREV = "${AUTOREV}"
 PKGV = "${MIGIT_PKGV}"
-PR = "r2"
+PR = "r3"
 
 S = "${WORKDIR}/git"

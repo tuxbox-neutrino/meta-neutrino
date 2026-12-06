@@ -17,10 +17,10 @@ SUMMARY = "${PRE_DESCRIPTION} by ${MAINTAINER}"
 
 RDEPENDS:${PN} = "lua-feedparser lua-expat lua-json luaposix"
 
-# Revision of the settings in this file and in the files it includes. Raise
-# it when they change, so that every recipe that includes the file gets a new
-# package revision.
-PR:append = ".2"
+# A change to the settings in this file needs a higher PR in
+# neutrino-lua-plugins-source.inc and in every recipe that sets its own.
+# A value appended to PR here would sort below the number a PR service
+# appends: r2.7 is higher than r2.2.0.
 
 do_install:prepend () {
 	install -d ${D}${N_LUAPLUGIN_DIR}
