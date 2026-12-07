@@ -1,0 +1,17 @@
+[Unit]
+Description=Mask channel logos on the screen
+After=neutrino.service
+PartOf=neutrino.service
+
+[Service]
+Type=forking
+PIDFile=/run/logomask.pid
+# logomask reads the size of the screen once, at its start: give Neutrino
+# time to set it. A stop within this time ends the wait with SIGTERM; that
+# is not a failure of the unit.
+ExecStartPre=/bin/sleep 20
+SuccessExitStatus=SIGTERM
+ExecStart=/usr/bin/logomask
+
+[Install]
+WantedBy=neutrino.service
