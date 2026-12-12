@@ -49,6 +49,27 @@ crashed() {
 # Drop a stale action file from an earlier run before starting.
 rm -f "$ACTION_FILE"
 
+# libstb-hal reads its debug mask from HAL_DEBUG once, when Neutrino starts.
+# Neutrino keeps the mask its menu offers as hal_debug in its settings file;
+# hand that on, unless HAL_DEBUG is already set in the environment. Leading
+# zeros are dropped: libstb-hal would read such a number as octal, Neutrino
+# reads it as decimal. NEUTRINO_HAL_DEBUG_FROM_SETTINGS marks a HAL_DEBUG
+# handed on here. The restart from Neutrino's menu does not pass through this
+# script; where HAL_DEBUG is missing or carries this mark, it hands on the
+# mask it holds then in the same way, or removes both when that mask is 0 or
+# less. Any other HAL_DEBUG it keeps.
+unset NEUTRINO_HAL_DEBUG_FROM_SETTINGS
+if [ -z "${HAL_DEBUG+x}" ]; then
+	HAL_DEBUG=$(sed -n 's/^hal_debug=0*\([0-9][0-9]*\)$/\1/p' \
+		"${NEUTRINO_CONFIG_FILE:-/etc/neutrino/config/neutrino.conf}" 2>/dev/null | tail -n 1)
+	if [ -n "$HAL_DEBUG" ] && [ "$HAL_DEBUG" != 0 ]; then
+		NEUTRINO_HAL_DEBUG_FROM_SETTINGS=1
+		export HAL_DEBUG NEUTRINO_HAL_DEBUG_FROM_SETTINGS
+	else
+		unset HAL_DEBUG
+	fi
+fi
+
 echo "### Starting Neutrino ###"
 /usr/bin/neutrino; RET=$?
 
