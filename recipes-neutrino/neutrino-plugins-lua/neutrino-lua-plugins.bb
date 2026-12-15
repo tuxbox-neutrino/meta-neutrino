@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup neutrino-boxmap
 
-PR = "r4"
+PR = "r5"
 PACKAGES = "${PN}"
 
 # favorites-to-bin writes a .bin update package, the format of the Coolstream
@@ -42,5 +42,6 @@ RDEPENDS:${PN} = " \
 # assembled without recommended packages.
 RRECOMMENDS:${PN} = " \
         clevertanken \
+        dailyme \
         freeze \
 "
