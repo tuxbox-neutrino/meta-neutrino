@@ -8,7 +8,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup neutrino-boxmap
 
-PR = "r5"
+PR = "r6"
 PACKAGES = "${PN}"
 
 # favorites-to-bin writes a .bin update package, the format of the Coolstream
@@ -39,9 +39,12 @@ RDEPENDS:${PN} = " \
 "
 
 # Built for the feed, installed on request only: the images are
-# assembled without recommended packages.
+# assembled without recommended packages. webmin-setup brings webmin,
+# its theme and its modules into the feed; it switches the service
+# through systemctl.
 RRECOMMENDS:${PN} = " \
         clevertanken \
         dailyme \
         freeze \
+        ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'webmin-setup', '', d)} \
 "
