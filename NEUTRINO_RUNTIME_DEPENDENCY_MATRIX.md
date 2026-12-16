@@ -9,7 +9,7 @@ plugins, and maps them to package integration in this stack.
 
 | Tool / helper | Code path | Package source | Integration |
 | --- | --- | --- | --- |
-| `opkg` | `src/gui/opkg_manager.cpp` | `opkg` | Required by base image and Neutrino package management UI |
+| `opkg` | `src/gui/opkg/opkg_manager.cpp` | `opkg` | Required by base image and Neutrino package management UI |
 | `ifup`, `ifdown` | `src/system/configure_network.cpp` | `ifupdown` | Included via network packagegroup |
 | `mount`, `umount` | `src/neutrino.cpp`, `src/gui/hdd_menu.cpp` | `busybox`/`util-linux` | Included via base image |
 | `service` | `src/system/setting_helpers.cpp` | `busybox`/init stack | Included via base image |
