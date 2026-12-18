@@ -36,7 +36,7 @@ SRCPV_WORKSPACE = "9999"
 PE = "1"
 PKGV = "${GITPKGVTAG}"
 SRCREV = "${AUTOREV}"
-PR = "r9"
+PR = "r10"
 
 SRC_URI:append = " \
 	file://blank_480.mpg \

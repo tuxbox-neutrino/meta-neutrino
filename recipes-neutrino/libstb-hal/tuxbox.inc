@@ -3,7 +3,7 @@ include ../neutrino/neutrino-flavour-config.inc
 HOMEPAGE = "http://www.tuxbox.org"
 MAINTAINER = "Tuxbox-Developers"
 
-SRC_URI += "git://github.com/tuxbox-neutrino/library-stb-hal.git;branch=mpx;protocol=https \
+SRC_URI += "git://github.com/tuxbox-neutrino/library-stb-hal.git;branch=master;protocol=https \
 "
 
 PKGV = "${GITPKGVTAG}"
