@@ -12,6 +12,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 DEPENDS = "\
 	openthreads \
 	ffmpeg \
+	alsa-lib \
 	libao \
 	libass \
 	libaio \
