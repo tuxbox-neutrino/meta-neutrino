@@ -8,6 +8,13 @@
 	<webtv title="YT: Reuters" url="https://www.youtube.com/@Reuters/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
 	<webtv title="YT: CGTN" url="https://www.youtube.com/@CGTN/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
 	<webtv title="YT: WION" url="https://www.youtube.com/@WION/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: WELT" url="https://www.youtube.com/@WELTVideoTV/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: Euronews" url="https://www.youtube.com/@euronews/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: FRANCE 24 English" url="https://www.youtube.com/@France24_en/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: Sky News" url="https://www.youtube.com/@SkyNews/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: Al Jazeera English" url="https://www.youtube.com/@aljazeeraenglish/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: Bloomberg" url="https://www.youtube.com/@markets/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
+	<webtv title="YT: NASA" url="https://www.youtube.com/@NASA/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
 	<webtv title="YT: NASASpaceflight" url="https://www.youtube.com/@NasaSpaceflight/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
 	<webtv title="YT: The Good Life Radio" url="https://www.youtube.com/@TheGoodLifeRadio/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
 	<webtv title="YT: Lofi Girl" url="https://www.youtube.com/@LofiGirl/live" script="streamlink-by-tuxbox.lua" description="YouTube Live" />
