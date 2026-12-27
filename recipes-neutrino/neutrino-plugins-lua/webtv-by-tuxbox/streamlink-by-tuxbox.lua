@@ -8,6 +8,11 @@ local function pop(cmd)
 	return s
 end
 
+-- wraps a value so that the shell reads it as exactly one word
+local function shell_quote(s)
+	return "'" .. s:gsub("'", "'\\''") .. "'"
+end
+
 local function read_file_line(path)
 	local f = io.open(path, "r")
 	if not f then
@@ -124,8 +129,8 @@ end
 -- stvp links resolve via redirect
 if url:match("stvp") then
 	local cmd = string.format(
-		"timeout -k 1 8 curl -kLs --max-time 6 -o /dev/null -w %%{url_effective} %q",
-		url
+		"timeout -k 1 8 curl -kLs --max-time 6 -o /dev/null -w %%{url_effective} -- %s",
+		shell_quote(url)
 	)
 	final_url = pop(cmd)
 	final_url = final_url:gsub("%s+$", "")
@@ -144,8 +149,8 @@ end
 -- provider-resolved URL directly.
 local qualities = quality_profile()
 local cmd = string.format(
-	"timeout -k 2 12 streamlink --retry-open 1 --retry-streams 1 --stream-timeout 5 %q %s --stream-url 2>/dev/null",
-	final_url,
+	"timeout -k 2 12 streamlink --retry-open 1 --retry-streams 1 --stream-timeout 5 --stream-url -- %s %s 2>/dev/null",
+	shell_quote(final_url),
 	qualities
 )
 
