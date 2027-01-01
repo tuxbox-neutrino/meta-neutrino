@@ -8,11 +8,9 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit packagegroup
 
-PR = "r2"
+PR = "r3"
 PACKAGES = "${PN}"
 
 RDEPENDS:${PN} = " \
-        stb-log \
-        stb-shell \
         stb-startup \
 "
